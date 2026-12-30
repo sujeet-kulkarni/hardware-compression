@@ -9,7 +9,13 @@ description = "Agentic, hardware-aware neural network compression for CPU-constr
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Autonomous AI Systems Research" }]
-dependencies = []
+dependencies = [
+  "fastapi>=0.115.0",
+  "openvino>=2024.6.0",
+  "tokenizers>=0.20.0",
+  "numpy>=1.26.0",
+  "pydantic>=2.7.0",
+]
 
 [project.optional-dependencies]
 ml = ["torch>=2.2", "transformers>=4.40", "datasets>=2.18", "bitsandbytes>=0.43"]

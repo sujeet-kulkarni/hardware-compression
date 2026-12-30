@@ -3,11 +3,8 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "{results/*.json,results/int4_openvino/*,results/run_*/**,models/tokenizer/**,reports/final_report.md}",
+      "includeFiles": "{results/*.json,results/int4_openvino/*,results/run_*/**,models/tokenizer/**,public/**,reports/final_report.md}",
       "excludeFiles": "{results/*/models/**,**/*.zip,**/*.docx,**/*.log}"
     }
-  },
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" }
-  ]
+  }
 }
