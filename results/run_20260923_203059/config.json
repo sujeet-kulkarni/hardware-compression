@@ -1,0 +1,16 @@
+{
+  "target_sparsity": 0.1,
+  "quantization_bits": 4,
+  "max_accuracy_loss": 0.05,
+  "max_iterations": 1,
+  "min_sparsity_step": 0.05,
+  "target_ram_fraction": 0.8,
+  "target_ram_mb": 6000,
+  "model_name": "distilbert-base-uncased-finetuned-sst-2-english",
+  "model_type": "sequence-classification",
+  "device": "cpu",
+  "benchmark_iterations": 1,
+  "warmup_iterations": 3,
+  "evaluation_samples": 20,
+  "seed": 42
+}

@@ -1,0 +1,6 @@
+{
+  "status": "NOT_AVAILABLE",
+  "backend": "bitsandbytes",
+  "inference_capable": false,
+  "reason": "BitsAndBytes 4-bit forward execution is not supported on CPU: "
+}

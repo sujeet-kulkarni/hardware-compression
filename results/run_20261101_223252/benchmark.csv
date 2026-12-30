@@ -1,0 +1,9 @@
+accuracy,accuracy_loss,backend,candidate_id,compression_percent,f1,latency_ms,model_size_mb,parameter_memory_mb,parameter_reduction_percent,parameters,precision,precision_mode,process_ram_mb,reason,recall,speedup,stage,status
+0.912,0.0,PyTorch_CPU,original,0.0,0.9185185185185186,88.90427500009537,256.1,255.41,0.0,66955010,0.9018181818181819,FP32,727.52,Measured uncompressed baseline on SST-2 validation set,0.9358490566037736,1.0,baseline,MEASURED
+0.894,0.018,PyTorch_CPU,pruned_5,2.1,0.900562851782364,70.49014999938663,250.72,250.03,2.11,65544044,0.8955223880597015,FP32,871.92,accuracy loss 0.0180 exceeds threshold 0.0100,0.9056603773584906,1.261,pruned_5,REJECT
+0.894,0.018,PyTorch_CPU,pruned_5,2.1,0.900562851782364,77.36695499916095,250.72,250.03,2.11,65544044,0.8955223880597015,FP32,871.17,accuracy loss 0.0180 exceeds threshold 0.0100,0.9056603773584906,1.149,pruned_5,REJECT
+0.894,0.018,PyTorch_CPU,pruned_5,2.1,0.900562851782364,62.14876500016544,250.72,250.03,2.11,65544044,0.8955223880597015,FP32,859.73,accuracy loss 0.0180 exceeds threshold 0.0100,0.9056603773584906,1.431,pruned_5,REJECT
+0.894,0.018,PyTorch_CPU,pruned_5,2.1,0.900562851782364,74.80157999962103,250.72,250.03,2.11,65544044,0.8955223880597015,FP32,857.28,accuracy loss 0.0180 exceeds threshold 0.0100,0.9056603773584906,1.189,pruned_5,REJECT
+0.894,0.018,PyTorch_CPU,pruned_5,2.1,0.900562851782364,102.6736300002085,250.72,250.03,2.11,65544044,0.8955223880597015,FP32,972.76,accuracy loss 0.0180 exceeds threshold 0.0100,0.9056603773584906,0.866,pruned_5,REJECT
+,,Storage_Only,int4_packed_storage,87.53,,,31.93,31.93,0.0,66955010,,INT4_PACKED,,Packed signed-INT4 storage only; no INT4 CPU inference kernel claimed.,,,quantized,STORAGE_ONLY
+,,,,,,334.85310999676585,,,,,,,,Compiled OpenVINO CPU inference; source=None,,,openvino_baseline,MEASURED

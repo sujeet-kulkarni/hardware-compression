@@ -1,0 +1,13 @@
+{
+  "optimize": "ok",
+  "export": "EXPORTED",
+  "visualize": [
+    "results\\run_20261012_141006\\plots\\parameters.png",
+    "results\\run_20261012_141006\\plots\\model_size_mb.png",
+    "results\\run_20261012_141006\\plots\\accuracy.png",
+    "results\\run_20261012_141006\\plots\\latency_ms.png",
+    "results\\run_20261012_141006\\plots\\compression_percent.png",
+    "results\\run_20261012_141006\\plots\\speedup.png"
+  ],
+  "report": "reports\\final_report.md"
+}

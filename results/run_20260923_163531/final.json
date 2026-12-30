@@ -1,0 +1,7 @@
+{
+  "status": "NOT AVAILABLE",
+  "model_name": "distilbert-base-uncased",
+  "baseline": {},
+  "optimized": {},
+  "limitations": "Install the 'ml' extra to load Hugging Face models"
+}

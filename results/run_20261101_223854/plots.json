@@ -1,0 +1,8 @@
+[
+  "results\\run_20261101_223854\\plots\\parameters.png",
+  "results\\run_20261101_223854\\plots\\model_size_mb.png",
+  "results\\run_20261101_223854\\plots\\accuracy.png",
+  "results\\run_20261101_223854\\plots\\latency_ms.png",
+  "results\\run_20261101_223854\\plots\\compression_percent.png",
+  "results\\run_20261101_223854\\plots\\speedup.png"
+]

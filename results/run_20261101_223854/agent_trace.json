@@ -1,0 +1,146 @@
+[
+  {
+    "agent": "hardware_profiler",
+    "role_type": "TOOL_NODE",
+    "mode": "DETERMINISTIC",
+    "status": "COMPLETED",
+    "start_time": 1793552940.4203897,
+    "end_time": 1793553025.2735121,
+    "duration_seconds": 84.853,
+    "inputs": {
+      "model_name": "distilbert-base-uncased-finetuned-sst-2-english",
+      "device": "cpu"
+    },
+    "output": {
+      "status": "ok",
+      "baseline_accuracy": 0.912
+    },
+    "error": null
+  },
+  {
+    "agent": "analyst",
+    "role_type": "LLM_AGENT",
+    "mode": "LOCAL_FALLBACK",
+    "status": "COMPLETED",
+    "start_time": 1793553025.278358,
+    "end_time": 1793553025.2799523,
+    "duration_seconds": 0.002,
+    "inputs": {
+      "iteration": 0,
+      "max_accuracy_loss": 0.05,
+      "target_ram_mb": 6144,
+      "rejected_count": 0
+    },
+    "output": {
+      "plan": {
+        "model_type": "DistilBERT",
+        "hardware_constraint": "CPU-only, ~8GB RAM",
+        "recommended_strategy": "distilbert_ffn_structural_pruning",
+        "target_pruning_ratio": 0.05,
+        "quantization": "openvino_int8_or_storage4",
+        "accuracy_threshold": 0.05,
+        "reasoning": "Deterministic local strategy for CPU deployment with 5.0% accuracy constraint. Selected ratio 0.05 based on iteration 1.",
+        "risks": [
+          "FFN capacity reduction may degrade SST-2 classification performance beyond threshold",
+          "Non-negligible CPU latency variance under concurrent background load"
+        ]
+      },
+      "selected_pruning_ratio": 0.05
+    },
+    "error": null
+  },
+  {
+    "agent": "mechanic",
+    "role_type": "TOOL_NODE",
+    "mode": "DETERMINISTIC",
+    "status": "COMPLETED",
+    "start_time": 1793553025.2821774,
+    "end_time": 1793553029.778856,
+    "duration_seconds": 4.497,
+    "inputs": {
+      "pruning_ratio": 0.05,
+      "stage": "pruned_5"
+    },
+    "output": {
+      "stage": "pruned_5",
+      "pruning_summary": {
+        "ratio": 0.05,
+        "layers_pruned": 6,
+        "original_parameters": 66955010,
+        "final_parameters": 65544044,
+        "removed_parameters": 1410966,
+        "intermediate_dimensions": {
+          "transformer.layer.0": [
+            3072,
+            2919
+          ],
+          "transformer.layer.1": [
+            3072,
+            2919
+          ],
+          "transformer.layer.2": [
+            3072,
+            2919
+          ],
+          "transformer.layer.3": [
+            3072,
+            2919
+          ],
+          "transformer.layer.4": [
+            3072,
+            2919
+          ],
+          "transformer.layer.5": [
+            3072,
+            2919
+          ]
+        }
+      },
+      "saved_path": "results\\run_20261101_223854\\models\\pruned_5",
+      "final_parameters": 65544044,
+      "removed_parameters": 1410966
+    },
+    "error": null
+  },
+  {
+    "agent": "evaluator",
+    "role_type": "TOOL_NODE",
+    "mode": "DETERMINISTIC",
+    "status": "COMPLETED",
+    "start_time": 1793553029.8292773,
+    "end_time": 1793553067.519771,
+    "duration_seconds": 37.69,
+    "inputs": {
+      "candidate_path": "results\\run_20261101_223854\\models\\pruned_5"
+    },
+    "output": {
+      "accuracy": 0.894,
+      "latency_ms": 76.86670499970205,
+      "model_size_mb": 250.72
+    },
+    "error": null
+  },
+  {
+    "agent": "judge",
+    "role_type": "HYBRID_JUDGE",
+    "mode": "DETERMINISTIC",
+    "status": "COMPLETED",
+    "start_time": 1793553067.5858932,
+    "end_time": 1793553067.590961,
+    "duration_seconds": 0.005,
+    "inputs": {
+      "iteration": 0,
+      "max_iterations": 5,
+      "max_accuracy_loss": 0.05,
+      "candidate_accuracy": 0.894,
+      "baseline_accuracy": 0.912
+    },
+    "output": {
+      "status": "ACCEPT",
+      "accuracy_loss": 0.018,
+      "feedback": "accuracy loss 0.0180 is within threshold 0.0500",
+      "threshold": 0.05
+    },
+    "error": null
+  }
+]

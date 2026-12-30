@@ -1,0 +1,6 @@
+accuracy,accuracy_loss,backend,candidate_id,compression_percent,f1,latency_ms,model_size_mb,parameter_memory_mb,parameter_reduction_percent,parameters,precision,precision_mode,process_ram_mb,reason,recall,speedup,stage,status
+0.912,0.0,PyTorch_CPU,original,0.0,0.9185185185185186,30.148344999179244,256.1,255.41,0.0,66955010,0.9018181818181819,FP32,672.69,Measured uncompressed baseline on SST-2 validation set,0.9358490566037736,1.0,baseline,MEASURED
+0.896,0.016,PyTorch_CPU,pruned_10,4.22,0.9026217228464418,33.42105000047013,245.3,244.61,4.23,64123856,0.895910780669145,FP32,929.12,accuracy loss 0.0160 is within threshold 0.0500,0.909433962264151,0.902,pruned_10,ACCEPT
+,,Storage_Only,int4_packed_storage,87.53,,,31.93,31.93,0.0,66955010,,INT4_PACKED,,Packed signed-INT4 storage only; no INT4 CPU inference kernel claimed.,,,quantized,STORAGE_ONLY
+,,,,,,66.57813500496559,,,,,,,,Compiled OpenVINO CPU inference; source=None,,,openvino_baseline,MEASURED
+0.896,,,,4.22,0.9026217228464418,74.64290000789333,245.3,,4.23,64123856,0.895910780669145,,,Compiled OpenVINO CPU inference; source=pruned_10,0.909433962264151,0.404,openvino_optimized,MEASURED

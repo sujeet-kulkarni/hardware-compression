@@ -1,0 +1,699 @@
+{
+  "status": "accepted",
+  "model_name": "philschmid/MiniLM-L6-H384-uncased-sst2",
+  "hardware": {
+    "ram_mb": 8097,
+    "reserved_ram_mb": 2024,
+    "cpu_arch": "AMD64",
+    "cores": 8,
+    "cpu_model": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python_version": "3.14.0",
+    "os_name": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26200",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_vendor_model": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_processors": 8,
+    "physical_cores": 4,
+    "total_ram_mb": 8097.22,
+    "available_ram_mb": 688.09,
+    "process_rss_mb": 89.54,
+    "pytorch_version": "2.14.0",
+    "transformers_version": "5.17.0",
+    "datasets_version": "5.0.1",
+    "openvino_version": "2026.4.0",
+    "nncf_version": "3.4.0",
+    "langgraph_version": "1.2.19",
+    "groq_version": "1.7.0"
+  },
+  "baseline": {
+    "model_name": "philschmid/MiniLM-L6-H384-uncased-sst2",
+    "parameter_count": 22713986,
+    "trainable_parameter_count": 22713986,
+    "memory_mb": 86.65,
+    "layers": [
+      {
+        "name": "bert.embeddings.word_embeddings",
+        "layer_type": "Embedding",
+        "parameter_count": 11720448,
+        "shape": [
+          30522,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.embeddings.position_embeddings",
+        "layer_type": "Embedding",
+        "parameter_count": 196608,
+        "shape": [
+          512,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.embeddings.token_type_embeddings",
+        "layer_type": "Embedding",
+        "parameter_count": 768,
+        "shape": [
+          2,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.embeddings.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.0.attention.self.query",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.0.attention.self.key",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.0.attention.self.value",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.0.attention.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.0.attention.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.0.intermediate.dense",
+        "layer_type": "Linear",
+        "parameter_count": 591360,
+        "shape": [
+          1536,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.0.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 590208,
+        "shape": [
+          384,
+          1536
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.0.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.1.attention.self.query",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.1.attention.self.key",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.1.attention.self.value",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.1.attention.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.1.attention.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.1.intermediate.dense",
+        "layer_type": "Linear",
+        "parameter_count": 591360,
+        "shape": [
+          1536,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.1.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 590208,
+        "shape": [
+          384,
+          1536
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.1.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.2.attention.self.query",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.2.attention.self.key",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.2.attention.self.value",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.2.attention.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.2.attention.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.2.intermediate.dense",
+        "layer_type": "Linear",
+        "parameter_count": 591360,
+        "shape": [
+          1536,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.2.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 590208,
+        "shape": [
+          384,
+          1536
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.2.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.3.attention.self.query",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.3.attention.self.key",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.3.attention.self.value",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.3.attention.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.3.attention.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.3.intermediate.dense",
+        "layer_type": "Linear",
+        "parameter_count": 591360,
+        "shape": [
+          1536,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.3.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 590208,
+        "shape": [
+          384,
+          1536
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.3.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.4.attention.self.query",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.4.attention.self.key",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.4.attention.self.value",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.4.attention.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.4.attention.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.4.intermediate.dense",
+        "layer_type": "Linear",
+        "parameter_count": 591360,
+        "shape": [
+          1536,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.4.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 590208,
+        "shape": [
+          384,
+          1536
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.4.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.5.attention.self.query",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.5.attention.self.key",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.5.attention.self.value",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.5.attention.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.5.attention.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.encoder.layer.5.intermediate.dense",
+        "layer_type": "Linear",
+        "parameter_count": 591360,
+        "shape": [
+          1536,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.5.output.dense",
+        "layer_type": "Linear",
+        "parameter_count": 590208,
+        "shape": [
+          384,
+          1536
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "bert.encoder.layer.5.output.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 768,
+        "shape": [
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "bert.pooler.dense",
+        "layer_type": "Linear",
+        "parameter_count": 147840,
+        "shape": [
+          384,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "classifier",
+        "layer_type": "Linear",
+        "parameter_count": 770,
+        "shape": [
+          2,
+          384
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      }
+    ],
+    "estimated_flops": null,
+    "latency_ms": 40.87316999793984,
+    "peak_ram_mb": 559.55,
+    "available": true,
+    "error": null,
+    "status": "ok",
+    "samples": 500,
+    "accuracy": 0.908,
+    "precision": 0.9163498098859315,
+    "recall": 0.909433962264151,
+    "f1": 0.9128787878787878,
+    "model_size_mb": 87.34
+  },
+  "optimized": {
+    "stage": "pruned_10",
+    "candidate_id": "pruned_10",
+    "parameters": 22008044,
+    "model_size_mb": 84.65,
+    "parameter_memory_mb": 83.95,
+    "process_ram_mb": 614.08,
+    "accuracy": 0.872,
+    "precision": 0.9240506329113924,
+    "recall": 0.8264150943396227,
+    "f1": 0.8725099601593626,
+    "latency_ms": 24.813565000658855,
+    "parameter_reduction_percent": 3.11,
+    "compression_percent": 3.09,
+    "accuracy_loss": 0.036,
+    "speedup": 1.647,
+    "backend": "PyTorch_CPU",
+    "precision_mode": "FP32",
+    "status": "ACCEPT",
+    "reason": "accuracy loss 0.0360 is within threshold 0.0500"
+  },
+  "max_iterations": 5,
+  "max_accuracy_loss_threshold": 0.05,
+  "candidates": [
+    {
+      "stage": "baseline",
+      "candidate_id": "original",
+      "parameters": 22713986,
+      "model_size_mb": 87.34,
+      "parameter_memory_mb": 86.65,
+      "process_ram_mb": 559.55,
+      "accuracy": 0.908,
+      "precision": 0.9163498098859315,
+      "recall": 0.909433962264151,
+      "f1": 0.9128787878787878,
+      "latency_ms": 40.87316999793984,
+      "parameter_reduction_percent": 0.0,
+      "compression_percent": 0.0,
+      "accuracy_loss": 0.0,
+      "speedup": 1.0,
+      "backend": "PyTorch_CPU",
+      "precision_mode": "FP32",
+      "status": "MEASURED",
+      "reason": "Measured uncompressed baseline on SST-2 validation set"
+    },
+    {
+      "stage": "pruned_10",
+      "candidate_id": "pruned_10",
+      "parameters": 22008044,
+      "model_size_mb": 84.65,
+      "parameter_memory_mb": 83.95,
+      "process_ram_mb": 614.08,
+      "accuracy": 0.872,
+      "precision": 0.9240506329113924,
+      "recall": 0.8264150943396227,
+      "f1": 0.8725099601593626,
+      "latency_ms": 24.813565000658855,
+      "parameter_reduction_percent": 3.11,
+      "compression_percent": 3.09,
+      "accuracy_loss": 0.036,
+      "speedup": 1.647,
+      "backend": "PyTorch_CPU",
+      "precision_mode": "FP32",
+      "status": "ACCEPT",
+      "reason": "accuracy loss 0.0360 is within threshold 0.0500"
+    }
+  ],
+  "agent_mode": "LLM_AGENT_MODE",
+  "feedback": "accuracy loss 0.0360 is within threshold 0.0500"
+}

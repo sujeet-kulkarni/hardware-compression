@@ -1,0 +1,7 @@
+{
+  "status": "NOT AVAILABLE",
+  "model_name": "distilbert-base-uncased-finetuned-sst-2-english",
+  "baseline": {},
+  "optimized": {},
+  "limitations": "Baseline accuracy evaluation failed: Invalid HF URI 'hf://datasets/glue@bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/.huggingface.yaml'. Repository id must be 'namespace/name', got 'glue'."
+}

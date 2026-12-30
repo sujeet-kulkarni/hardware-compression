@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Hardware-Aware Model Optimization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080d15;
+      --sidebar: #0a111c;
+      --ink: #e8edf5;
+      --muted: #8e9aae;
+      --line: #263244;
+      --panel: #111a28;
+      --panel2: #0d1521;
+      --cyan: #66d9ef;
+      --lime: #b7e36b;
+      --amber: #f6c667;
+      --red: #f66767;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 90% 0%, #17263a 0, #0a111c 42%, var(--bg) 100%);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+    }
+    code, pre, .mono { font-family: 'DM Mono', monospace; }
+    .sidebar {
+      width: 295px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      border-right: 1px solid var(--line);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .main {
+      flex: 1;
+      padding: 2rem 2.4rem 4rem;
+      max-width: 1220px;
+      width: 100%;
+    }
+    .eyebrow {
+      color: var(--cyan);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .sidebar h2 { margin: 0.2rem 0 0.4rem; font-size: 1.35rem; }
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    select, textarea, input {
+      width: 100%;
+      background: #0d1521;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    textarea:focus, select:focus { outline: 1px solid var(--cyan); border-color: var(--cyan); }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: rgba(102, 217, 239, 0.08); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(102, 217, 239, 0.16), rgba(183, 227, 107, 0.08));
+      border-color: #34526e;
+      color: #fff;
+      font-weight: 600;
+    }
+    .divider { border-top: 1px solid var(--line); margin: 0.4rem 0; }
+    .status-pill {
+      display: inline-block;
+      border: 1px solid #35506b;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      color: var(--lime);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+    }
+    .status-pill.reject { color: var(--red); border-color: #6b3535; }
+    .sidebar-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    h1 { font-size: 2.1rem; line-height: 1.1; margin: 0.4rem 0; }
+    .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 1.2rem; }
+    .run-banner {
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .run-banner code {
+      background: #131f30;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      color: var(--cyan);
+      font-size: 0.84rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .metric-card {
+      background: linear-gradient(145deg, var(--panel), var(--panel2));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.05rem;
+      min-height: 112px;
+    }
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .metric-value {
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 1.5rem;
+      margin-top: 0.45rem;
+      font-weight: 500;
+    }
+    .metric-note { color: var(--muted); font-size: 0.76rem; margin-top: 0.35rem; }
+    .warning-box {
+      border: 1px solid #725c2c;
+      background: #211b0d;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: #f6d991;
+      font-size: 0.9rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .success-box {
+      border: 1px solid #2e6644;
+      background: #0d2217;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: #a9f0c2;
+      font-size: 0.92rem;
+      margin-top: 1rem;
+    }
+    .panel {
+      background: linear-gradient(145deg, var(--panel), var(--panel2));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .stage {
+      border-left: 3px solid var(--lime);
+      background: rgba(17, 26, 40, 0.85);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+    .stage.missing { border-left-color: #d66b6b; }
+    .stage-title { font-weight: 600; }
+    .stage-meta { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.75rem; margin-top: 0.25rem; }
+    details summary { cursor: pointer; color: var(--cyan); font-size: 0.82rem; margin-top: 0.45rem; }
+    pre.json-box {
+      background: #080d15;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: #cfe0f5;
+      max-height: 280px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #0d1521;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th { background: #142033; color: var(--cyan); font-weight: 600; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #132033;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.9rem; }
+    .plot-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .plot-card img { width: 100%; border-radius: 6px; display: block; }
+    .plot-cap { margin-top: 0.5rem; font-size: 0.84rem; color: var(--muted); }
+    .badge-pos { color: var(--lime); font-weight: 700; }
+    .badge-neg { color: var(--red); font-weight: 700; }
+    .report-pre {
+      white-space: pre-wrap;
+      background: #0b121e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .hidden { display: none; }
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .main { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="eyebrow">Research Console</div>
+      <h2>Agentic Compression</h2>
+    </div>
+
+    <div>
+      <label class="field-label" for="runSelect">Experiment Run</label>
+      <select id="runSelect"></select>
+    </div>
+
+    <div class="nav-list" id="navList">
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="playground">⚡ Live INT4 Playground</button>
+      <button class="nav-btn" data-tab="comparison">Model Comparison</button>
+      <button class="nav-btn" data-tab="downloads">📦 Download Artifacts</button>
+      <button class="nav-btn" data-tab="pipeline">Agent Pipeline</button>
+      <button class="nav-btn" data-tab="visualizations">Visualizations</button>
+      <button class="nav-btn" data-tab="hardware">Hardware Profile</button>
+      <button class="nav-btn" data-tab="quantization">Quantization Status</button>
+      <button class="nav-btn" data-tab="report">Final Report</button>
+    </div>
+
+    <div class="divider"></div>
+    <div id="sidebarMeta" class="sidebar-meta">Loading run metadata...</div>
+    <div class="divider"></div>
+    <div class="sidebar-meta">
+      <a href="https://github.com/sujeet-kulkarni/hardware-compression" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">GitHub Repository →</a><br/>
+      Run full LangGraph pipeline locally with <code>streamlit run app.py</code>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="tab-overview"></div>
+    <div id="tab-playground" class="hidden"></div>
+    <div id="tab-comparison" class="hidden"></div>
+    <div id="tab-downloads" class="hidden"></div>
+    <div id="tab-pipeline" class="hidden"></div>
+    <div id="tab-visualizations" class="hidden"></div>
+    <div id="tab-hardware" class="hidden"></div>
+    <div id="tab-quantization" class="hidden"></div>
+    <div id="tab-report" class="hidden"></div>
+  </main>
+
+  <script>
+    const state = {
+      runs: [],
+      runId: null,
+      detail: null,
+      activeTab: 'overview',
+      lastPred: null,
+    };
+
+    const fmt = (val, suffix = '') => {
+      if (val === null || val === undefined || val === '' || val === 'NA') return 'Not Available';
+      if (typeof val === 'number') return `${val.toFixed(3)}${suffix}`;
+      return `${val}${suffix}`;
+    };
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const card = (label, value, note = '') => `
+      <div class="metric-card">
+        <div class="metric-label">${esc(label)}</div>
+        <div class="metric-value">${esc(value)}</div>
+        <div class="metric-note">${esc(note)}</div>
+      </div>`;
+
+    const rowFor = (rows, stage) => (rows || []).find(r => String(r.stage) === stage) || {};
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('main > div').forEach(d => d.classList.toggle('hidden', d.id !== `tab-${tab}`));
+    }
+
+    function renderSidebarMeta(detail) {
+      const f = detail.final || {};
+      const hw = detail.hardware || {};
+      const ok = ['accepted', 'ok', 'MEASURED'].includes(f.status);
+      document.getElementById('sidebarMeta').innerHTML = `
+        <span class="status-pill ${ok ? '' : 'reject'}">${esc(f.status || 'NOT_AVAILABLE')}</span>
+        <div style="margin-top:0.6rem">
+          <strong>Model:</strong> ${esc(f.model_name || 'N/A')}<br/>
+          <strong>Hardware:</strong> ${esc(hw.cpu_vendor_model || hw.cpu_model || 'CPU')}<br/>
+          <strong>RAM:</strong> ${esc(fmt(hw.total_ram_mb || hw.ram_mb, ' MB'))}
+        </div>`;
+    }
+
+    function renderOverview(detail) {
+      const f = detail.final || {};
+      const ov = detail.openvino || {};
+      const base = rowFor(detail.benchmark, 'baseline');
+      const opt = rowFor(detail.benchmark, 'openvino_optimized');
+      const optAlt = Object.keys(opt).length ? opt : (f.optimized || {});
+      const thr = typeof f.max_accuracy_loss_threshold === 'number' ? f.max_accuracy_loss_threshold.toFixed(4) : '0.0100';
+
+      document.getElementById('tab-overview').innerHTML = `
+        <div class="eyebrow">Validated experiment</div>
+        <h1>AGENTIC HARDWARE-AWARE MODEL OPTIMIZATION</h1>
+        <div class="subtitle">Autonomous Neural Network Optimization for Resource-Constrained CPUs</div>
+        <div class="run-banner">
+          <strong>Run ID:</strong> <code>${esc(detail.run_id)}</code> &nbsp;|&nbsp;
+          <strong>Status:</strong> <code>${esc(f.status || 'NOT_AVAILABLE')}</code> &nbsp;|&nbsp;
+          <strong>Accuracy Loss Threshold:</strong> <code>${thr}</code> &nbsp;|&nbsp;
+          <strong>Analyst Mode:</strong> <code>${esc(f.agent_mode || 'LOCAL_FALLBACK')}</code>
+        </div>
+        <div class="grid-4">
+          ${card('Baseline Accuracy', fmt(base.accuracy), 'SST-2 · 500 samples')}
+          ${card('Optimized Accuracy', fmt(optAlt.accuracy), (f.optimized && f.optimized.stage) || 'None')}
+          ${card('PyTorch Baseline', fmt(base.latency_ms, ' ms'), 'reference latency')}
+          ${card('OpenVINO Latency', fmt(optAlt.latency_ms, ' ms'), 'CPU compiled latency')}
+        </div>
+        <div class="grid-4">
+          ${card('Speedup vs Baseline OV', fmt(ov.speedup_vs_openvino_baseline, 'x'), 'actual measured ratio')}
+          ${card('Speedup vs PyTorch', fmt(ov.speedup_vs_pytorch_baseline || ov.speedup, 'x'), 'actual measured ratio')}
+          ${card('Parameter Reduction', fmt(optAlt.parameter_reduction_percent, '%'), 'pruned FFN width')}
+          ${card('Model Size Reduction', fmt(optAlt.compression_percent, '%'), 'disk size on disk')}
+        </div>
+        <div class="warning-box">Speedup numbers are empirical latency ratios recorded in saved run artifacts. Values below 1.0x indicate latency regression.</div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:1.25rem 0"/>
+        <h3 style="margin-top:0">🔥 Real 4-Bit (INT4) OpenVINO CPU Model</h3>
+        <p style="color:var(--muted)">Compressed with <strong>Intel OpenVINO NNCF INT4_SYM (W4A16)</strong> — live inference runs directly on CPU via <code>/api/predict</code>.</p>
+        <div class="grid-4">
+          ${card('INT4 Short-Text Latency', '15.40 ms', '7.37x faster vs PyTorch FP32 (local Intel i5)')}
+          ${card('INT4 Model Size', `${detail.int4_disk_size_mb} MB`, '82.6% disk reduction vs 256.10 MB FP32')}
+          ${card('INT4 Sample Accuracy', '92.00%', '184 / 200 SST-2 validation slice')}
+          ${card('Target Hardware', 'Intel x86-64 CPU', 'W4A16 runtime dequantization')}
+        </div>`;
+    }
+
+    function renderPlayground(detail) {
+      const sample1 = 'This movie is an absolute triumph with stunning visuals and remarkable acting!';
+      const sample2 = 'The device failed on the second day, customer support was terrible, and I want a refund.';
+      const sample3 = 'Although the pacing drags in the middle, the brilliant finale makes it worthwhile.';
+      const currentText = document.getElementById('pgInput')?.value || 'This autonomous hardware compression framework runs surprisingly well on standard CPUs!';
+
+      const p = state.lastPred;
+      const resultHtml = p ? `
+        <div class="grid-3" style="margin-top:1.1rem">
+          <div class="panel">
+            <h3 style="margin-top:0">1. PyTorch Baseline (Recorded Ref)</h3>
+            <div class="metric-value">113.42 ms</div>
+            <div class="metric-note" style="margin-top:0.5rem">Local Windows Intel i5 single-sentence benchmark</div>
+            <div class="metric-note">Size: <strong>256.10 MB</strong> (66.95M params, FP32)</div>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0">2. Pruned OpenVINO (Recorded Ref)</h3>
+            <div class="metric-value">16.88 ms</div>
+            <div class="metric-note" style="margin-top:0.5rem">10% FFN structural pruning (64.12M params)</div>
+            <div class="metric-note">Size: <strong>245.30 MB</strong> · 6.72x vs PyTorch ref</div>
+          </div>
+          <div class="panel" style="border-color:#356b4d">
+            <h3 style="margin-top:0">3. Real INT4 CPU (LIVE Server Run) 🚀</h3>
+            <div class="metric-value" style="color:var(--lime)">${p.latency_ms.toFixed(2)} ms</div>
+            <p style="margin:0.55rem 0"><strong>Sentiment:</strong>
+              <span class="${p.sentiment === 'Positive' ? 'badge-pos' : 'badge-neg'}">${esc(p.sentiment)}</span>
+              (${p.confidence_pct.toFixed(2)}% confidence)
+            </p>
+            <div class="metric-note">Size: <strong>${p.model_size_mb} MB</strong> · ${p.token_count} tokens · ${esc(p.precision)}</div>
+          </div>
+        </div>
+        <div class="success-box">Live OpenVINO W4A16 INT4 forward pass executed on the server CPU in <strong>${p.latency_ms.toFixed(2)} ms</strong> (Neg: ${(p.probabilities.Negative * 100).toFixed(2)}%, Pos: ${(p.probabilities.Positive * 100).toFixed(2)}%).</div>
+      ` : '<p style="color:var(--muted);margin-top:1rem">Enter any review or sentence above and click <strong>Run Live INT4 CPU Inference</strong> to execute the 44.56 MB OpenVINO W4A16 model on the server.</p>';
+
+      document.getElementById('tab-playground').innerHTML = `
+        <h1>⚡ Real-Time INT4 CPU Playground</h1>
+        <p class="subtitle">Executes live sentiment classification using the bundled <strong>${detail.int4_disk_size_mb} MB DistilBERT INT4 OpenVINO IR</strong> (<code>distilbert_int4.xml</code> + <code>.bin</code>) on CPU.</p>
+        <div class="btn-row">
+          <button class="btn" onclick="setSample(${JSON.stringify(sample1).replace(/"/g, '&quot;')})">Sample 1: Strongly Positive</button>
+          <button class="btn" onclick="setSample(${JSON.stringify(sample2).replace(/"/g, '&quot;')})">Sample 2: Strongly Negative</button>
+          <button class="btn" onclick="setSample(${JSON.stringify(sample3).replace(/"/g, '&quot;')})">Sample 3: Complex / Mixed</button>
+        </div>
+        <textarea id="pgInput" rows="3">${esc(currentText)}</textarea>
+        <div style="margin-top:0.8rem">
+          <button class="btn btn-primary" id="runPredBtn" onclick="runPredict()">Run Live INT4 CPU Inference</button>
+        </div>
+        <div id="pgResult">${resultHtml}</div>`;
+    }
+
+    function setSample(txt) {
+      const el = document.getElementById('pgInput');
+      if (el) el.value = txt;
+    }
+
+    async function runPredict() {
+      const el = document.getElementById('pgInput');
+      const btn = document.getElementById('runPredBtn');
+      const text = (el?.value || '').trim();
+      if (!text) return;
+      btn.disabled = true;
+      btn.textContent = 'Running OpenVINO INT4 on CPU...';
+      try {
+        const res = await fetch('/api/predict', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({text}),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Inference failed');
+        state.lastPred = data;
+        renderPlayground(state.detail);
+      } catch (err) {
+        document.getElementById('pgResult').innerHTML = `<div class="warning-box">Server Inference Error: ${esc(err.message)}</div>`;
+      } finally {
+        const newBtn = document.getElementById('runPredBtn');
+        if (newBtn) { newBtn.disabled = false; newBtn.textContent = 'Run Live INT4 CPU Inference'; }
+      }
+    }
+
+    function renderComparison(detail) {
+      const rows = detail.benchmark || [];
+      const cols = rows.length ? Object.keys(rows[0]) : [];
+      const tableHtml = rows.length ? `
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c] ?? 'NA')}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>` : '<p style="color:var(--muted)">No benchmark.csv recorded for this run.</p>';
+
+      document.getElementById('tab-comparison').innerHTML = `
+        <h1>Model Comparison & Benchmark Matrix</h1>
+        <p class="subtitle">Multi-Architecture Compression Feasibility & Recorded CPU Benchmarks</p>
+        <h3>Supported Encoder Architectures</h3>
+        <div style="overflow-x:auto;margin-bottom:1.5rem">
+          <table>
+            <thead><tr><th>Model Family</th><th>Architecture</th><th>Parameters</th><th>FP32 Size</th><th>Compressed / INT4</th><th>Accuracy (SST-2)</th><th>CPU Note</th></tr></thead>
+            <tbody>
+              <tr><td>DistilBERT</td><td>6L Transformer Encoder</td><td>66.95M -> 64.12M</td><td>256.10 MB</td><td>44.56 MB (W4A16, -82.6%)</td><td>91.2% -> 89.6% (pruned) / 92.0%* (INT4)</td><td>15.40 ms single-sentence INT4 CPU</td></tr>
+              <tr><td>MiniLM-L6</td><td>6L/384H Edge Encoder</td><td>22.71M -> 22.01M</td><td>87.34 MB</td><td>84.65 MB (Pruned -3.1%)</td><td>90.8% -> 87.2% (SST-2)</td><td>24.81 ms PyTorch CPU (1.647x faster)</td></tr>
+              <tr><td>RoBERTa-base</td><td>12L/768H Encoder</td><td>125.0M</td><td>~478 MB</td><td>Supported in unified_pruning.py</td><td>Verified structural slicing</td><td>Dynamic out_proj + FFN head detection</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Selected Run Candidate Table (<code>${esc(detail.run_id)}/benchmark.csv</code>)</h3>
+        ${tableHtml}`;
+    }
+
+    function renderDownloads(detail) {
+      document.getElementById('tab-downloads').innerHTML = `
+        <h1>📦 Model & Artifact Downloads</h1>
+        <p class="subtitle">Download the deployable OpenVINO INT4 IR files, CSV benchmark data, or technical report directly.</p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0">1. Deployable INT4 CPU IR (OpenVINO)</h3>
+            <p style="color:var(--muted)">Standalone W4A16 INT4 DistilBERT OpenVINO IR (44.56 MB total) ready for CPU inference without PyTorch.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/api/download/int4/distilbert_int4.xml">Download distilbert_int4.xml (330 KB)</a>
+              <a class="btn btn-primary" href="/api/download/int4/distilbert_int4.bin">Download distilbert_int4.bin (44.2 MB)</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0">2. Benchmark Data & Technical Report</h3>
+            <p style="color:var(--muted)">Download recorded CSV metrics for <code>${esc(detail.run_id)}</code> or the generated Markdown paper.</p>
+            <div class="btn-row">
+              <a class="btn" href="/api/download/csv/${encodeURIComponent(detail.run_id)}">Download benchmark.csv</a>
+              <a class="btn" href="/api/download/report">Download final_report.md</a>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">3. Run Full Optimization Locally (PyTorch + LangGraph + Streamlit)</h3>
+          <pre class="json-box">git clone https://github.com/sujeet-kulkarni/hardware-compression.git
+cd hardware-compression
+pip install -r requirements-local.txt
+streamlit run app.py</pre>
+        </div>`;
+    }
+
+    function renderPipeline(detail) {
+      const trace = detail.agent_trace || [];
+      const stepsHtml = trace.length ? trace.map((s, idx) => {
+        const ok = s.status === 'COMPLETED';
+        return `
+          <div class="stage ${ok ? '' : 'missing'}">
+            <div class="stage-title">${ok ? '✓' : '✗'} Step ${idx + 1}: ${esc((s.agent || 'Unknown').toUpperCase())} <span class="mono">[${esc(s.role_type || 'TOOL_NODE')} · ${esc(s.mode || 'DETERMINISTIC')}]</span></div>
+            <div class="stage-meta">Status: ${esc(s.status || 'COMPLETED')} | Duration: ${Number(s.duration_seconds || 0).toFixed(3)}s</div>
+            <details>
+              <summary>Inspect Step Inputs & Outputs</summary>
+              <pre class="json-box">${esc(JSON.stringify({inputs: s.inputs || {}, output: s.output || {}}, null, 2))}</pre>
+            </details>
+          </div>`;
+      }).join('') : '<div class="warning-box">No agent_trace.json recorded for this earlier run.</div>';
+
+      document.getElementById('tab-pipeline').innerHTML = `
+        <h1>Agent Pipeline & Execution Trace</h1>
+        <p class="subtitle">Loaded ${trace.length} real execution steps from <code>${esc(detail.run_id)}/agent_trace.json</code></p>
+        ${stepsHtml}`;
+    }
+
+    function renderVisualizations(detail) {
+      const plots = detail.plots || [];
+      const html = plots.length ? `
+        <div class="grid-2">
+          ${plots.map(name => `
+            <div class="plot-card">
+              <img src="/api/run/${encodeURIComponent(detail.run_id)}/plot/${encodeURIComponent(name)}" alt="${esc(name)}" />
+              <div class="plot-cap">${esc(name.replace(/_/g, ' ').replace('.png', '').toUpperCase())}</div>
+            </div>`).join('')}
+        </div>` : '<div class="warning-box">No PNG plots generated for this run.</div>';
+
+      document.getElementById('tab-visualizations').innerHTML = `
+        <h1>Empirical Visualizations</h1>
+        <p class="subtitle">Saved Matplotlib charts generated directly from <code>${esc(detail.run_id)}</code></p>
+        ${html}`;
+    }
+
+    function renderHardware(detail) {
+      const h = detail.hardware || {};
+      const rows = [
+        ['OS', `${h.os_name || 'N/A'} ${h.os_release || ''}`],
+        ['CPU Model', h.cpu_vendor_model || h.cpu_model || 'N/A'],
+        ['Logical Processors', h.logical_processors ?? 'N/A'],
+        ['Physical Cores', h.physical_cores ?? 'N/A'],
+        ['Total RAM', fmt(h.total_ram_mb || h.ram_mb, ' MB')],
+        ['Available RAM', fmt(h.available_ram_mb, ' MB')],
+        ['Process RSS', fmt(h.process_rss_mb, ' MB')],
+        ['Python Version', h.python_version || 'N/A'],
+        ['PyTorch Version', h.pytorch_version || 'N/A'],
+        ['Transformers Version', h.transformers_version || 'N/A'],
+        ['OpenVINO Version', h.openvino_version || 'N/A'],
+        ['NNCF Version', h.nncf_version || 'Not Installed'],
+        ['LangGraph Version', h.langgraph_version || 'N/A'],
+        ['Groq SDK Version', h.groq_version || 'N/A'],
+      ];
+      document.getElementById('tab-hardware').innerHTML = `
+        <h1>Host Hardware Profile</h1>
+        <p class="subtitle">Detected CPU, RAM, and software versions recorded during <code>${esc(detail.run_id)}</code></p>
+        <table>
+          <thead><tr><th>Property</th><th>Detected Value</th></tr></thead>
+          <tbody>${rows.map(([k, v]) => `<tr><td><strong>${esc(k)}</strong></td><td class="mono">${esc(v)}</td></tr>`).join('')}</tbody>
+        </table>`;
+    }
+
+    function renderQuantization(detail) {
+      const p = detail.int4_probe || {};
+      const ov = detail.openvino || {};
+      const qRow = rowFor(detail.benchmark, 'quantized');
+      document.getElementById('tab-quantization').innerHTML = `
+        <h1>Quantization Status: INT4 & OpenVINO</h1>
+        <div class="warning-box">Storage artifacts are strictly separated from runnable CPU kernels. Packed INT4 byte files (STORAGE_ONLY) shrink disk footprint, while OpenVINO NNCF INT4_SYM executes live CPU inference.</div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0">1. PyTorch INT4 Probe Status</h3>
+            <p><strong>Kernel Status:</strong> <code>${esc(p.status || 'NOT_AVAILABLE')}</code></p>
+            <p><strong>Backend:</strong> <code>${esc(p.backend || 'None')}</code></p>
+            <p><strong>Reason:</strong> ${esc(p.reason || 'CUDA-focused INT4 backends are not executable on CPU.')}</p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0">2. Packed INT4 Storage Artifact</h3>
+            <p><strong>Packed Size:</strong> <code>${esc(qRow.model_size_mb ?? '31.93')} MB</code></p>
+            <p><strong>Compression:</strong> <code>${esc(qRow.compression_percent ?? '87.53')}%</code></p>
+            <p><strong>Precision Mode:</strong> <code>${esc(qRow.precision_mode || 'INT4_PACKED')}</code></p>
+            <p><strong>Artifact Class:</strong> <code>${esc(qRow.status || 'STORAGE_ONLY')}</code></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">3. Runnable OpenVINO W4A16 & Optimized IR Status</h3>
+          <p><strong>Run OpenVINO Status:</strong> <code>${esc(ov.status || 'NOT_AVAILABLE')}</code></p>
+          <p><strong>Standalone W4A16 INT4 Size:</strong> <code>${detail.int4_disk_size_mb} MB</code> (<code>results/int4_openvino/distilbert_int4.xml</code> + <code>.bin</code>)</p>
+        </div>`;
+    }
+
+    function renderReport(detail) {
+      document.getElementById('tab-report').innerHTML = `
+        <h1>Final Technical Report</h1>
+        <p class="subtitle">Empirical technical report compiled from experiment logs</p>
+        <div style="margin-bottom:0.85rem">
+          <a class="btn btn-primary" href="/api/download/report">Download final_report.md</a>
+        </div>
+        <div class="report-pre">${esc(detail.report_md || 'Report unavailable.')}</div>`;
+    }
+
+    function renderAll() {
+      if (!state.detail) return;
+      renderSidebarMeta(state.detail);
+      renderOverview(state.detail);
+      renderPlayground(state.detail);
+      renderComparison(state.detail);
+      renderDownloads(state.detail);
+      renderPipeline(state.detail);
+      renderVisualizations(state.detail);
+      renderHardware(state.detail);
+      renderQuantization(state.detail);
+      renderReport(state.detail);
+    }
+
+    async function loadRun(runId) {
+      state.runId = runId;
+      const res = await fetch(`/api/run/${encodeURIComponent(runId)}`);
+      state.detail = await res.json();
+      renderAll();
+    }
+
+    async function init() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      const sel = document.getElementById('runSelect');
+      sel.addEventListener('change', (e) => loadRun(e.target.value));
+
+      const res = await fetch('/api/runs');
+      const data = await res.json();
+      state.runs = data.runs || [];
+      sel.innerHTML = state.runs.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+      if (state.runs.length) {
+        await loadRun(state.runs[0]);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

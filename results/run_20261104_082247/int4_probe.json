@@ -1,0 +1,6 @@
+{
+  "status": "AVAILABLE",
+  "backend": "openvino_nncf_int4",
+  "inference_capable": true,
+  "reason": "OpenVINO NNCF INT4 weight compression supported for CPU execution via SIMD/AVX2 kernels"
+}

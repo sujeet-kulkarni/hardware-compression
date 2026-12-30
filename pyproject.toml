@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hardware-compression"
+version = "0.1.0"
+description = "Agentic, hardware-aware neural network compression for CPU-constrained environments"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Autonomous AI Systems Research" }]
+dependencies = []
+
+[project.optional-dependencies]
+ml = ["torch>=2.2", "transformers>=4.40", "datasets>=2.18", "bitsandbytes>=0.43"]
+cloud = ["groq>=0.9", "langgraph>=0.2"]
+openvino = ["openvino>=2024.0"]
+dev = ["pytest>=8.0", "matplotlib>=3.8", "psutil>=5.9"]
+
+[project.scripts]
+hardware-compress = "hardware_compression.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hardware_compression*"]

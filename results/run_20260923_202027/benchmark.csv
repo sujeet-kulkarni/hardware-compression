@@ -1,0 +1,2 @@
+accuracy,compression_percent,f1,latency_ms,model_size_mb,parameter_reduction_percent,parameters,precision,ram_mb,recall,speedup,stage
+1.0,0.0,1.0,160.80594999948516,255.41309356689453,0.0,66955010,1.0,,1.0,1.0,baseline

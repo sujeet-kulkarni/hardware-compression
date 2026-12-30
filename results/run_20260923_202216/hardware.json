@@ -1,0 +1,13 @@
+{
+  "ram_mb": 8192,
+  "reserved_ram_mb": 2048,
+  "cpu_arch": "AMD64",
+  "cores": 8,
+  "cpu_model": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "python_version": "3.14.0",
+  "logical_processors": 8,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "pytorch_version": "2.14.0",
+  "openvino_version": null,
+  "transformers_version": "5.17.0"
+}

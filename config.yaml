@@ -1,0 +1,25 @@
+model:
+  name: distilbert-base-uncased-finetuned-sst-2-english
+  type: sequence-classification
+  device: cpu
+
+compression:
+  pruning_ratio: 0.10
+  quantization_bits: 4
+
+constraints:
+  target_ram_mb: 6144
+  max_accuracy_loss: 0.01
+  max_iterations: 5
+
+benchmark:
+  warmup_iterations: 3
+  benchmark_iterations: 20
+  evaluation_samples: 500
+
+hardware:
+  target: auto
+
+agents:
+  use_groq: false
+  use_langgraph: true

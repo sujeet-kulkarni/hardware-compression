@@ -1,0 +1,60 @@
+{
+  "status": "EXPORTED",
+  "stage": "openvino_optimized",
+  "source_stage": "pruned_10",
+  "path": "results\\run_20261101_233058\\models\\openvino\\compressed_model_optimized.xml",
+  "version": "2026.4.0-22959-99c81491cc3-releases/2026/4",
+  "torch": {
+    "status": "ok",
+    "latency_ms": 81.37640999630094,
+    "mean_latency_ms": 81.37640999630094,
+    "median_latency_ms": 77.96029999735765,
+    "std_latency_ms": 13.26602923205105,
+    "min_latency_ms": 63.25559999095276,
+    "max_latency_ms": 100.97930004121736,
+    "iterations": 20
+  },
+  "openvino": {
+    "status": "ok",
+    "latency_ms": 74.64290000789333,
+    "mean_latency_ms": 74.64290000789333,
+    "median_latency_ms": 64.22015000134706,
+    "std_latency_ms": 19.544116113081156,
+    "min_latency_ms": 61.67320004897192,
+    "max_latency_ms": 136.64770004106686,
+    "iterations": 20,
+    "output_shapes": [
+      [
+        1,
+        2
+      ]
+    ],
+    "output_sample": [
+      [
+        -1.6534068584442139,
+        1.5818268060684204
+      ]
+    ]
+  },
+  "speedup": 1.09,
+  "accuracy": {
+    "status": "ok",
+    "samples": 500,
+    "accuracy": 0.896,
+    "precision": 0.895910780669145,
+    "recall": 0.909433962264151,
+    "f1": 0.9026217228464418
+  },
+  "input": {
+    "batch_size": 1,
+    "sequence_length": 128
+  },
+  "output_shape": [
+    1,
+    2
+  ],
+  "openvino_baseline_latency_ms": 66.57813500496559,
+  "pytorch_baseline_latency_ms": 30.148344999179244,
+  "speedup_vs_openvino_baseline": 0.892,
+  "speedup_vs_pytorch_baseline": 0.404
+}

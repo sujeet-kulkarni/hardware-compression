@@ -1,0 +1,688 @@
+{
+  "status": "accepted",
+  "model_name": "distilbert-base-uncased-finetuned-sst-2-english",
+  "hardware": {
+    "ram_mb": 8097,
+    "reserved_ram_mb": 2024,
+    "cpu_arch": "AMD64",
+    "cores": 8,
+    "cpu_model": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python_version": "3.14.0",
+    "os_name": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26200",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_vendor_model": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_processors": 8,
+    "physical_cores": 4,
+    "total_ram_mb": 8097.22,
+    "available_ram_mb": 693.19,
+    "process_rss_mb": 88.37,
+    "pytorch_version": "2.14.0",
+    "transformers_version": "5.17.0",
+    "datasets_version": "5.0.1",
+    "openvino_version": "2026.4.0",
+    "nncf_version": null,
+    "langgraph_version": "1.2.19",
+    "groq_version": "1.7.0"
+  },
+  "baseline": {
+    "model_name": "distilbert-base-uncased-finetuned-sst-2-english",
+    "parameter_count": 66955010,
+    "trainable_parameter_count": 66955010,
+    "memory_mb": 255.41,
+    "layers": [
+      {
+        "name": "distilbert.embeddings.word_embeddings",
+        "layer_type": "Embedding",
+        "parameter_count": 23440896,
+        "shape": [
+          30522,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.embeddings.position_embeddings",
+        "layer_type": "Embedding",
+        "parameter_count": 393216,
+        "shape": [
+          512,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.embeddings.LayerNorm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.0.attention.q_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.0.attention.k_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.0.attention.v_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.0.attention.out_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.0.sa_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.0.ffn.lin1",
+        "layer_type": "Linear",
+        "parameter_count": 2362368,
+        "shape": [
+          3072,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.0.ffn.lin2",
+        "layer_type": "Linear",
+        "parameter_count": 2360064,
+        "shape": [
+          768,
+          3072
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.0.output_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.1.attention.q_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.1.attention.k_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.1.attention.v_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.1.attention.out_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.1.sa_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.1.ffn.lin1",
+        "layer_type": "Linear",
+        "parameter_count": 2362368,
+        "shape": [
+          3072,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.1.ffn.lin2",
+        "layer_type": "Linear",
+        "parameter_count": 2360064,
+        "shape": [
+          768,
+          3072
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.1.output_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.2.attention.q_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.2.attention.k_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.2.attention.v_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.2.attention.out_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.2.sa_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.2.ffn.lin1",
+        "layer_type": "Linear",
+        "parameter_count": 2362368,
+        "shape": [
+          3072,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.2.ffn.lin2",
+        "layer_type": "Linear",
+        "parameter_count": 2360064,
+        "shape": [
+          768,
+          3072
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.2.output_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.3.attention.q_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.3.attention.k_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.3.attention.v_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.3.attention.out_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.3.sa_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.3.ffn.lin1",
+        "layer_type": "Linear",
+        "parameter_count": 2362368,
+        "shape": [
+          3072,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.3.ffn.lin2",
+        "layer_type": "Linear",
+        "parameter_count": 2360064,
+        "shape": [
+          768,
+          3072
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.3.output_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.4.attention.q_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.4.attention.k_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.4.attention.v_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.4.attention.out_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.4.sa_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.4.ffn.lin1",
+        "layer_type": "Linear",
+        "parameter_count": 2362368,
+        "shape": [
+          3072,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.4.ffn.lin2",
+        "layer_type": "Linear",
+        "parameter_count": 2360064,
+        "shape": [
+          768,
+          3072
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.4.output_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.5.attention.q_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.5.attention.k_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.5.attention.v_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.5.attention.out_lin",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.5.sa_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "distilbert.transformer.layer.5.ffn.lin1",
+        "layer_type": "Linear",
+        "parameter_count": 2362368,
+        "shape": [
+          3072,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.5.ffn.lin2",
+        "layer_type": "Linear",
+        "parameter_count": 2360064,
+        "shape": [
+          768,
+          3072
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "distilbert.transformer.layer.5.output_layer_norm",
+        "layer_type": "LayerNorm",
+        "parameter_count": 1536,
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": false
+      },
+      {
+        "name": "pre_classifier",
+        "layer_type": "Linear",
+        "parameter_count": 590592,
+        "shape": [
+          768,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      },
+      {
+        "name": "classifier",
+        "layer_type": "Linear",
+        "parameter_count": 1538,
+        "shape": [
+          2,
+          768
+        ],
+        "dtype": "torch.float32",
+        "supported_for_pruning": true
+      }
+    ],
+    "estimated_flops": null,
+    "latency_ms": 30.148344999179244,
+    "peak_ram_mb": 672.69,
+    "available": true,
+    "error": null,
+    "status": "ok",
+    "samples": 500,
+    "accuracy": 0.912,
+    "precision": 0.9018181818181819,
+    "recall": 0.9358490566037736,
+    "f1": 0.9185185185185186,
+    "model_size_mb": 256.1
+  },
+  "optimized": {
+    "stage": "pruned_10",
+    "candidate_id": "pruned_10",
+    "parameters": 64123856,
+    "model_size_mb": 245.3,
+    "parameter_memory_mb": 244.61,
+    "process_ram_mb": 929.12,
+    "accuracy": 0.896,
+    "precision": 0.895910780669145,
+    "recall": 0.909433962264151,
+    "f1": 0.9026217228464418,
+    "latency_ms": 33.42105000047013,
+    "parameter_reduction_percent": 4.23,
+    "compression_percent": 4.22,
+    "accuracy_loss": 0.016,
+    "speedup": 0.902,
+    "backend": "PyTorch_CPU",
+    "precision_mode": "FP32",
+    "status": "ACCEPT",
+    "reason": "accuracy loss 0.0160 is within threshold 0.0500"
+  },
+  "max_iterations": 5,
+  "max_accuracy_loss_threshold": 0.05,
+  "candidates": [
+    {
+      "stage": "baseline",
+      "candidate_id": "original",
+      "parameters": 66955010,
+      "model_size_mb": 256.1,
+      "parameter_memory_mb": 255.41,
+      "process_ram_mb": 672.69,
+      "accuracy": 0.912,
+      "precision": 0.9018181818181819,
+      "recall": 0.9358490566037736,
+      "f1": 0.9185185185185186,
+      "latency_ms": 30.148344999179244,
+      "parameter_reduction_percent": 0.0,
+      "compression_percent": 0.0,
+      "accuracy_loss": 0.0,
+      "speedup": 1.0,
+      "backend": "PyTorch_CPU",
+      "precision_mode": "FP32",
+      "status": "MEASURED",
+      "reason": "Measured uncompressed baseline on SST-2 validation set"
+    },
+    {
+      "stage": "pruned_10",
+      "candidate_id": "pruned_10",
+      "parameters": 64123856,
+      "model_size_mb": 245.3,
+      "parameter_memory_mb": 244.61,
+      "process_ram_mb": 929.12,
+      "accuracy": 0.896,
+      "precision": 0.895910780669145,
+      "recall": 0.909433962264151,
+      "f1": 0.9026217228464418,
+      "latency_ms": 33.42105000047013,
+      "parameter_reduction_percent": 4.23,
+      "compression_percent": 4.22,
+      "accuracy_loss": 0.016,
+      "speedup": 0.902,
+      "backend": "PyTorch_CPU",
+      "precision_mode": "FP32",
+      "status": "ACCEPT",
+      "reason": "accuracy loss 0.0160 is within threshold 0.0500"
+    }
+  ],
+  "agent_mode": "LLM_AGENT_MODE",
+  "feedback": "accuracy loss 0.0160 is within threshold 0.0500"
+}

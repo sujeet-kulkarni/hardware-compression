@@ -1,0 +1,5 @@
+accuracy,accuracy_loss,compression_percent,f1,latency_ms,model_size_mb,parameter_reduction_percent,parameters,precision,pruning_ratio,ram_mb,reason,recall,speedup,stage,status
+1.0,,0.0,1.0,265.70600003469735,256.1048288345337,0.0,66955010,1.0,,,,1.0,1.0,baseline,
+0.95,0.050000000000000044,2.1017367951189914,0.9473684210526316,299.09519996726885,250.7221794128418,2.1073344623501633,65544044,1.0,0.05,,accuracy loss 0.0500 exceeds 0.0500,0.9,0.8883659786709202,pruned_5,REJECT
+,,87.53360740222313,,,31.92703342437744,0.0,66955010,,,,packed INT4 storage only; no INT4 CPU inference kernel,,,quantized,STORAGE_ONLY
+,,,,,,,,,,,No module named 'openvino',,,openvino,NOT_AVAILABLE

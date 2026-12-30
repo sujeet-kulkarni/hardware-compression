@@ -1,0 +1,36 @@
+{
+  "status": "EXPORTED",
+  "stage": "openvino_baseline",
+  "path": "results\\run_20261101_230948\\models\\openvino\\compressed_model.xml",
+  "version": "2026.4.0-22959-99c81491cc3-releases/2026/4",
+  "openvino": {
+    "status": "ok",
+    "latency_ms": 145.6214850069955,
+    "mean_latency_ms": 145.6214850069955,
+    "median_latency_ms": 132.9931500076782,
+    "std_latency_ms": 38.19758863508809,
+    "min_latency_ms": 123.33130004117265,
+    "max_latency_ms": 292.35800000606105,
+    "iterations": 20,
+    "output_shapes": [
+      [
+        1,
+        2
+      ]
+    ],
+    "output_sample": [
+      [
+        -1.6074975728988647,
+        1.5396153926849365
+      ]
+    ]
+  },
+  "output_shape": [
+    1,
+    2
+  ],
+  "input": {
+    "batch_size": 1,
+    "sequence_length": 128
+  }
+}
