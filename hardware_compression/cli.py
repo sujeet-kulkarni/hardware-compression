@@ -18,6 +18,7 @@ from .orchestration.graph import run_langgraph_optimization
 from .pipeline import CompressionPipeline
 from .quantization import (
     probe_int4_cpu_inference,
+    quantize_openvino_int4,
     quantize_openvino_int8,
     quantize_torch_state_dict_storage,
 )
@@ -161,6 +162,13 @@ def _run_langgraph_optimize(args: argparse.Namespace) -> None:
         write_json(run_dir / "openvino.json", ov_res)
     except Exception as ov_err:
         write_json(run_dir / "openvino.json", {"status": "NOT_AVAILABLE", "reason": str(ov_err)})
+
+    # 3b. Export Runnable OpenVINO INT4 (W4A16) Model & Downloadable Zip Archives
+    try:
+        int4_res = _export_run_int4_and_zips(run_dir, result)
+        write_json(run_dir / "openvino_int4.json", int4_res)
+    except Exception as int4_err:
+        write_json(run_dir / "openvino_int4.json", {"status": "NOT_AVAILABLE", "reason": str(int4_err)})
 
     # 4. Generate Visualizations
     try:
@@ -503,6 +511,90 @@ def _update_openvino_results(run_dir: Path, result: dict) -> None:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _export_run_int4_and_zips(run_dir: Path, final_result: dict) -> dict[str, Any]:
+    """Export runnable W4A16 OpenVINO INT4 artifacts and downloadable .zip bundles for a run."""
+    import csv
+    import zipfile
+
+    try:
+        src_dir, src_stage = _selected_optimized_model_path(run_dir, final_result)
+    except Exception:
+        src_dir = run_dir / "models" / "original"
+        src_stage = "original"
+
+    if not src_dir.is_dir():
+        return {"status": "NOT_AVAILABLE", "reason": f"Source model directory missing: {src_dir}"}
+
+    # Package pruned PyTorch model zip if pruned candidate was accepted
+    if src_stage.startswith("pruned_"):
+        pruned_zip = run_dir / "compressed_pruned_model.zip"
+        with zipfile.ZipFile(pruned_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+            for item in src_dir.rglob("*"):
+                if item.is_file():
+                    zf.write(item, item.relative_to(src_dir))
+
+    model, tokenizer = load_huggingface_model(str(src_dir), local_files_only=True)
+    cfg = json.loads((run_dir / "config.json").read_text(encoding="utf-8")) if (run_dir / "config.json").exists() else {}
+    int4_dir = run_dir / "models" / "int4_openvino"
+    int4_res = quantize_openvino_int4(
+        model,
+        tokenizer,
+        int4_dir,
+        warmup=int(cfg.get("warmup_iterations", 3)),
+        iterations=int(cfg.get("benchmark_iterations", 20)),
+    )
+    if int4_res.get("status") != "AVAILABLE":
+        return int4_res
+
+    int4_zip = run_dir / "compressed_int4_cpu_model.zip"
+    with zipfile.ZipFile(int4_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+        for item in int4_dir.rglob("*"):
+            if item.is_file():
+                zf.write(item, item.relative_to(int4_dir))
+    int4_res["zip_path"] = str(int4_zip)
+    int4_res["zip_size_mb"] = round(int4_zip.stat().st_size / (1024 * 1024), 2)
+    int4_res["source_stage"] = src_stage
+
+    baseline = final_result.get("baseline", {})
+    base_size = float(baseline.get("model_size_mb") or 0.0)
+    base_lat = float(baseline.get("latency_ms") or 0.0)
+    int4_size = float(int4_res.get("model_size_mb") or 0.0)
+    int4_lat = float(int4_res.get("latency_ms") or 0.0)
+    compression_pct = round((1.0 - int4_size / base_size) * 100.0, 2) if base_size > 0 and int4_size > 0 else 0.0
+    speedup = round(base_lat / int4_lat, 3) if base_lat > 0 and int4_lat > 0 else None
+    int4_res["compression_percent"] = compression_pct
+    int4_res["speedup"] = speedup
+
+    csv_path = run_dir / "benchmark.csv"
+    if csv_path.exists():
+        with csv_path.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+            fieldnames = list(rows[0].keys()) if rows else []
+        if fieldnames:
+            source_row = next((r for r in rows if r.get("stage") == src_stage), {})
+            rows = [r for r in rows if r.get("stage") != "openvino_int4"]
+            new_row = {k: "" for k in fieldnames}
+            new_row.update({
+                "stage": "openvino_int4",
+                "candidate_id": "openvino_nncf_int4",
+                "parameters": source_row.get("parameters") or baseline.get("parameter_count", ""),
+                "model_size_mb": int4_size,
+                "parameter_memory_mb": int4_size,
+                "latency_ms": int4_lat or None,
+                "compression_percent": compression_pct,
+                "parameter_reduction_percent": source_row.get("parameter_reduction_percent", 0.0),
+                "speedup": speedup,
+                "backend": "OpenVINO_NNCF_CPU",
+                "precision_mode": "INT4_SYM_W4A16",
+                "status": "MEASURED",
+                "reason": f"Executable W4A16 OpenVINO INT4 CPU model; source={src_stage}",
+            })
+            rows.append(new_row)
+            write_benchmark_csv(csv_path, rows)
+
+    return int4_res
 
 
 if __name__ == "__main__":

@@ -194,30 +194,75 @@ def quantize_openvino_int4(
     model: Any,
     tokenizer: Any,
     output_dir: str | Path,
+    warmup: int = 3,
+    iterations: int = 20,
 ) -> dict[str, Any]:
     """Compress model weights to 4-bit (INT4_SYM) via OpenVINO NNCF for CPU execution."""
     try:
         import nncf
         import openvino as ov
+        import torch
+        from torch import nn
+        from .benchmark import benchmark_openvino
     except ImportError as error:
         return {
             "status": "NOT_AVAILABLE",
             "stage": "openvino_int4",
-            "reason": f"OpenVINO INT4 compression requires nncf: {error}",
+            "reason": f"OpenVINO INT4 compression requires nncf and openvino: {error}",
         }
 
     try:
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
 
-        dummy = tokenizer("calibration input", return_tensors="pt")
-        example_inputs = (dummy["input_ids"], dummy["attention_mask"])
-        ov_model = ov.convert_model(model, example_input=example_inputs)
+        class _ClassifierWrapper(nn.Module):
+            def __init__(self, classifier):
+                super().__init__()
+                self.classifier = classifier
 
-        # Compress weights to INT4 for real CPU execution
-        compressed_ov_model = nncf.compress_weights(ov_model, mode=nncf.CompressWeightsMode.INT4_SYM)
+            def forward(self, input_ids, attention_mask):
+                return self.classifier(input_ids=input_ids, attention_mask=attention_mask).logits
+
+        dummy = tokenizer(
+            "OpenVINO INT4 CPU compression calibration input.",
+            return_tensors="pt",
+            padding="max_length",
+            truncation=True,
+            max_length=128,
+        )
+        wrapper = _ClassifierWrapper(model).eval()
+        example_inputs = (dummy["input_ids"], dummy["attention_mask"])
+        ov_model = ov.convert_model(wrapper, example_input=example_inputs)
+
+        # Compress weights to INT4 for real CPU execution (handle non-128-multiple pruned widths)
+        compress_kwargs: dict[str, Any] = {
+            "mode": nncf.CompressWeightsMode.INT4_SYM,
+            "group_size": 128,
+        }
+        if hasattr(nncf, "AdvancedCompressionParameters") and hasattr(nncf, "GroupSizeFallbackMode"):
+            compress_kwargs["advanced_parameters"] = nncf.AdvancedCompressionParameters(
+                group_size_fallback_mode=nncf.GroupSizeFallbackMode.ADJUST
+            )
+        try:
+            compressed_ov_model = nncf.compress_weights(ov_model, **compress_kwargs)
+        except Exception:
+            # Prime/odd pruned intermediate widths (e.g. 2765, 1383, 109) fall back to per-channel INT4 (-1)
+            compressed_ov_model = nncf.compress_weights(
+                ov_model,
+                mode=nncf.CompressWeightsMode.INT4_SYM,
+                group_size=-1,
+            )
         xml_path = output_path / "model_int4.xml"
         ov.serialize(compressed_ov_model, str(xml_path))
+        tokenizer.save_pretrained(output_path)
+
+        compiled = ov.Core().compile_model(str(xml_path), "CPU")
+        bench = benchmark_openvino(
+            compiled,
+            {"input_ids": dummy["input_ids"], "attention_mask": dummy["attention_mask"]},
+            warmup=warmup,
+            iterations=iterations,
+        )
 
         xml_size = xml_path.stat().st_size
         bin_path = xml_path.with_suffix(".bin")
@@ -229,7 +274,9 @@ def quantize_openvino_int4(
             "stage": "openvino_int4",
             "path": str(xml_path),
             "model_size_mb": round(total_mb, 2),
-            "precision": "INT4_WEIGHTS_CPU_EXECUTABLE",
+            "latency_ms": bench.get("mean_latency_ms"),
+            "openvino": bench,
+            "precision": "INT4_SYM_W4A16_CPU",
             "reason": "OpenVINO NNCF 4-bit weight compression succeeded for CPU execution",
         }
     except Exception as error:

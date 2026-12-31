@@ -80,6 +80,10 @@ def load_huggingface_model(model_name: str, model_type: str = "sequence-classifi
     if model_type != "sequence-classification":
         raise ValueError(f"Unsupported model_type: {model_type}")
 
+    from pathlib import Path
+    if Path(model_name).is_dir():
+        local_files_only = True
+
     tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=local_files_only)
     model, loading_info = AutoModelForSequenceClassification.from_pretrained(
         model_name, output_loading_info=True, local_files_only=local_files_only

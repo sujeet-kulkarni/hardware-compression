@@ -9,6 +9,7 @@ build/
 *.env
 !*.env.example
 backup_*/
+uploads/
 models/*
 !models/tokenizer/
 !models/tokenizer/**

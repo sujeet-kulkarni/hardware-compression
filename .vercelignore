@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .git/
 backup_*/
+uploads/
 tests/
 results/*/models/
 *.zip
